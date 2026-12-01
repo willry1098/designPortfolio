@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eve: a personal assistant</title>
+<meta name="description" content="Eve is a private, single-user assistant that helps William manage his own Google Calendar from Discord.">
+<link rel="icon" type="image/svg+xml" href="../personalLogoV2.svg">
+<style>
+  /* Portfolio palette: deep-indigo, slate-gray, signal-blue, soft-white */
+  :root { --fg: rgb(28, 28, 69); --muted: rgb(96, 105, 130); --bg: rgb(245, 245, 250); --line: rgb(220, 222, 232); --link: rgb(72, 120, 255); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  h1 { font-size: 2.25rem; line-height: 1.2; font-weight: 700; margin: 0 0 .5rem; }
+  h2 { font-size: 1.2rem; font-weight: 600; margin: 2.25rem 0 .5rem; }
+  .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.5rem; }
+  p, li { color: var(--fg); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-size: .9em; background: rgba(72, 120, 255, .08); padding: .1em .35em; border-radius: 4px; }
+  ul { padding-left: 1.25rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Eve</h1>
+  <p class="lead">Eve is a private assistant that William built for himself. She runs on his own home server and helps him manage his own Google Calendar through a private Discord server.</p>
+
+  <h2>What Eve does</h2>
+  <ul>
+    <li>Answers questions about William's schedule, such as what is on a given day or when he is free.</li>
+    <li>Proposes new events, changes and cancellations when he asks for them. Nothing is added, changed or deleted until William approves the exact change. Deleting an event also needs a second confirmation.</li>
+    <li>Marks every event she creates with the note "Scheduled by Eve", so her events are always easy to recognize.</li>
+  </ul>
+
+  <h2>Who can use Eve</h2>
+  <p>Eve is a personal project, not a public product. She works only for William, with his own calendar, and there is no way to sign up. She never sends invitations or messages to other people.</p>
+
+  <h2>Google data</h2>
+  <p>Eve asks Google only for access to calendar events (the <code>calendar.events</code> permission). She cannot change sharing or calendar settings, and she does not sell or share calendar data for advertising. The <a href="privacy.html">privacy policy</a> explains exactly what she reads, where it goes and how long it is kept.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about Eve: <a href="mailto:eve.williamryan@gmail.com">eve.williamryan@gmail.com</a></p>
+
+  <footer>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of service</a>
+    <a href="../">William Ryan's portfolio</a>
+  </footer>
+</main>
+</body>
+</html>
