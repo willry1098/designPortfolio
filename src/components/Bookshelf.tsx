@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, X } from 'lucide-react';
 import SteamGames from './SteamGames';
 import { books, type Book } from '../data/booksData';
+import { getAssetPath } from '../lib/assets';
 
 const Bookshelf: React.FC = () => {
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
@@ -106,29 +107,27 @@ const Bookshelf: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
             {displayedBooks.map((book) => (
               <div
                 key={book.id}
                 className="relative group cursor-pointer"
                 onClick={() => setSelectedBook(book)}
               >
-                <div className="relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                  <img
-                    src={book.cover}
-                    alt={`${book.title} cover`}
-                    className="w-full h-48 object-cover"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400";
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-indigo/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                  <BookCover book={book} variant="tile" />
 
-                  <div className="absolute bottom-0 left-0 right-0 p-2 text-soft-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                    <h3 className="font-semibold text-xs mb-1 line-clamp-2">{book.title}</h3>
-                    <p className="text-xs opacity-90">{book.author}</p>
-                  </div>
+                  {/* Fallback tiles already show the title, so only covers get the hover caption */}
+                  {book.cover && (
+                    <>
+                      <div className="absolute inset-0 bg-gradient-to-t from-deep-indigo/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                      <div className="absolute bottom-0 left-0 right-0 p-2 text-soft-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <h3 className="font-semibold text-xs mb-1 line-clamp-2">{book.title}</h3>
+                        <p className="text-xs opacity-90">{book.author}</p>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -147,16 +146,10 @@ const Bookshelf: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative h-96 md:h-auto">
-                <img
-                  src={selectedBook.cover}
-                  alt={`${selectedBook.title} cover`}
-                  className="w-full h-full object-cover rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400";
-                  }}
-                />
+              <div className="flex items-center justify-center bg-slate-gray/5 p-8 md:p-10">
+                <div className="w-40 md:w-64 aspect-[2/3] overflow-hidden rounded-lg shadow-xl">
+                  <BookCover key={selectedBook.id} book={selectedBook} variant="detail" />
+                </div>
               </div>
 
               <div className="p-8">
@@ -197,6 +190,54 @@ const Bookshelf: React.FC = () => {
         <SteamGames />
       </div>
     </div>
+  );
+};
+
+interface BookCoverProps {
+  book: Book;
+  variant: 'tile' | 'detail';
+}
+
+/**
+ * Fills its 2:3 parent with the book's cover, or with a typographic tile when
+ * there's no cover (or it fails to load). Covers are self-hosted 400x600 WebPs
+ * made by customScripts/update_bookshelf.py.
+ */
+const BookCover: React.FC<BookCoverProps> = ({ book, variant }) => {
+  const [failed, setFailed] = useState(false);
+  const isDetail = variant === 'detail';
+
+  if (!book.cover || failed) {
+    return (
+      <div
+        role="img"
+        aria-label={`${book.title} by ${book.author}`}
+        className={`w-full h-full bg-deep-indigo border-l-4 border-signal-blue flex flex-col justify-between ${isDetail ? 'p-5 md:p-7' : 'p-3'}`}
+      >
+        <div className="h-1 w-8 rounded-full bg-warm-sand" />
+        <div>
+          <p className={`font-bold text-soft-white leading-tight ${isDetail ? 'text-lg md:text-2xl line-clamp-6' : 'text-sm line-clamp-5'}`}>
+            {book.title}
+          </p>
+          <p className={`mt-2 text-soft-white/70 line-clamp-2 ${isDetail ? 'text-sm' : 'text-xs'}`}>
+            {book.author}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={getAssetPath(book.cover)}
+      alt={`${book.title} cover`}
+      width={400}
+      height={600}
+      loading={isDetail ? 'eager' : 'lazy'}
+      decoding="async"
+      className="w-full h-full object-cover"
+      onError={() => setFailed(true)}
+    />
   );
 };
 

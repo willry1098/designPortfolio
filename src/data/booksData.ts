@@ -2,6 +2,7 @@ export interface Book {
   id: number;
   title: string;
   author: string;
+  /** Path under public/ (e.g. "covers/pnin.webp"), a remote URL, or "" for none. Managed by update_bookshelf.py. */
   cover: string;
   summary: string;
   completedDate: string;
@@ -31,7 +32,7 @@ export const books: Book[] = [
     id: 17,
     title: "Nudge (The Final Edition)",
     author: "Thaler, Richard; Sunstein, Cass",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "I wouldn\u2019t expect to hear Don Norman referenced in the final edition of this book, but I enjoyed it as both extension of my studies in behavioral economics and human center design. This takes a great wise home, understand behavior and motivation, and I appreciated it, ensuring on human behavior, other than numerical analysis.",
     completedDate: "July 2026",
     category: "Psychology"
@@ -40,7 +41,7 @@ export const books: Book[] = [
     id: 18,
     title: "Mistborn: The Lost Metal",
     author: "Brandon Sanderson",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "As was true from the first pages of \"The Alloy of Law,' Sanderson maintained the energy of Mistnorn era one throughout the Wax and Wayne series. And even though I struggled to relate to cosmic threats, I still adored the story. The creation of the Cosmere comes a little heavy-handed at times though I suspect it reads more tactfully once I've made my way through the storm light archives. So I'm glad I have plenty to look forward to.",
     completedDate: "June 2026",
     category: "Fantasy"
@@ -58,7 +59,7 @@ export const books: Book[] = [
     id: 20,
     title: "Rationality: What It Is, Why It Seems Scarce, Why It Matters",
     author: "Steven Pinker",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "While it may be a touch heavy on practical analysis of statistics (especially so in audiobook format), and a bit light on novel discoveries in behavioral economics, I still enjoyed the book. Just don't listen to it unless you do so with a sheet of paper, pen, and calculator nearby.",
     completedDate: "June 2026",
     category: "Psychology"
@@ -74,9 +75,9 @@ export const books: Book[] = [
   },
   {
     id: 22,
-    title: "Mistborn: The Allow of Law",
+    title: "Mistborn: The Alloy of Law",
     author: "Brandon Sanderson",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "I thought about waiting until the end of the saga to write my summary note, but I couldn't help myself. I forgot how much I loved Sanderson's pacing, his witty characters, and the Mistborne universe. W&W preserves all the fun of the first saga while improving the humor and dialog. I'm looking forward to the rest.",
     completedDate: "May 2026",
     category: "Fantasy"
@@ -85,7 +86,7 @@ export const books: Book[] = [
     id: 23,
     title: "The Wide Wide Sea",
     author: "Hampton Sides",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "While it may not have served in a manual of leadership as expected (this may not have even been the book about Cpt. Cook that my dad read), this was an engaging account of maritime adventures, perfect for cold stormy commutes to school and back.",
     completedDate: "May 2026",
     category: "History"
@@ -93,8 +94,8 @@ export const books: Book[] = [
   {
     id: 24,
     title: "Neuromancer",
-    author: "William Gibdon",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    author: "William Gibson",
+    cover: "",
     summary: "I certainly appreciate Neuromancer's work in establishing the cyberpunk genre, and I found the world building to be rich and entertaining. That said, I thought the fragmented and disjointed style of the narrative to take away from my immersion. Rather than slipping into an alternate reality, I felt as though I had to work to maintain a sense of cohesion amongst the colorful and chaotic background of Gibson's future.",
     completedDate: "April 2026",
     category: "Science Fiction"
@@ -112,7 +113,7 @@ export const books: Book[] = [
     id: 26,
     title: "Building a StoryBrand 2.0: Clarify Your Message So Customers Will Listen",
     author: "Donald Miller",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "Although the book is a little heavy-handed and selling itself, I am a sucker for anything which package is learning within a narrative arc. I found the guiding questions to be more informative than the anecdotes, but it was still an enjoyable read overall.",
     completedDate: "April 2026",
     category: "Business"
@@ -130,7 +131,7 @@ export const books: Book[] = [
     id: 28,
     title: "Anaximander",
     author: "Carlo Rovelli",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "I was gifted this book by Todd Davis in my departure from BH as he looked to bridge my interests in the ancient world and modern technology plus science. I can't imagine that Todd also suspected it would serve to further my thinking on philosophy \u2013 so great has become my interest. It is, undoubtedly important to ask how, yet so too is it critical to ask why? That annex exander should have done so while entertaining the possibility that his mentor an existing knowledge may be incomplete or incorrect was truly an active bravery. What paradigms then would I be well served to reconsider?",
     completedDate: "April 2026",
     category: "Philosophy"
@@ -157,7 +158,7 @@ export const books: Book[] = [
     id: 31,
     title: "Family Wealth: Keeping It in the Family--How Family Members and Their Advisers Preserve Human, Intellectual, and Financial Assets for Generations",
     author: "James E. Hughes Jr.",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "While I wasn't sure what to expect from this book, I was hoping to find strategies and techniques derived from best practices in asset management. I was happy to find a more human approach that recognized human and intellectual, as well as financial, capital.",
     completedDate: "March 2026",
     category: "Business"
@@ -184,7 +185,7 @@ export const books: Book[] = [
     id: 34,
     title: "Sapiens: A Brief History of Humankind",
     author: "Yuval Noah Harari",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "The survey of humankind from its inception to its potential curtain call, is not an endeavor to be taken lightly, but (author) has done an excellent job. I appreciated the organizational structure of evolutionary technologies shifting into ideologies, and finalizing with super-human potentialities. And while I still think it\u2019s important to ask why we are, I look forward to considering more fully what we want to be.",
     completedDate: "February 2026",
     category: "History"
@@ -193,7 +194,7 @@ export const books: Book[] = [
     id: 35,
     title: "Goethe's Faust",
     author: "Walter Kaufmann",
-    cover: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "",
     summary: "While I still have a ways to go before I can appreciate all the nuances of German literature, I still loved reading Faust. Kaufmann does an incredible job of preserving the rhyme scheme, and the narrative and poetic rhythms carried the story with such drive. I don\u2019t know if I agree with exonerating Faust simply because he strives, but if my love for Excelsior by Longfellow should serve as my guide, I do well to exercise a bit more of the virgin mother\u2018s grace.",
     completedDate: "February 2026",
     category: "Fiction"
@@ -220,7 +221,7 @@ export const books: Book[] = [
     id: 14,
     title: "Stranger in a Strange Land",
     author: "Robert A. Heinlein",
-    cover: "https://target.scene7.com/is/image/Target/GUEST_e503b92b-843c-4ee3-9687-2dad78f76439?wid=300&hei=300&fmt=pjpeg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://target.scene7.com/is/image/Target/GUEST_e503b92b-843c-4ee3-9687-2dad78f76439?wid=300&hei=300&fmt=pjpeg",
     summary: "I do not grok this story, but waiting is not yet full. Heinlein exposes so much of what it means to be human and to struggle with the concept of God through the lens of an off-worlder, yet the greatest wisdom still comes from a crotchety old man. I sense this book is a great goodness, and I look forward to how my perception of it changes as I grow.",
     completedDate: "January 2026",
     category: "Fiction"
@@ -228,16 +229,16 @@ export const books: Book[] = [
     id: 13,
     title: "The Catcher in the Rye",
     author: "J.D. Salinger",
-    cover: "https://target.scene7.com/is/image/Target/GUEST_229f3fe4-ab67-4589-ad8b-45b6378be7a6?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://target.scene7.com/is/image/Target/GUEST_229f3fe4-ab67-4589-ad8b-45b6378be7a6",
     summary: "How many years later have I now returned to find a new book within the same pages. No longer do I find a lousy anti-hero with whom to celebrate the shortcomings of institutions. Rather, I'm challenged to consider my own relationship with inhabited authority and left to wonder if I've been a good role model for the boys I've taught.",
     completedDate: "January 2026",
     category: "Fiction"
   },
   {
     id: 12,
-    title: "The Chronicals of Narnia",
+    title: "The Chronicles of Narnia",
     author: "C.S. Lewis",
-    cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1661032875i/11127.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1661032875i/11127.jpg",
     summary: "I suspect that we all, in time, come to consider the true myth. Christian allegory provides a magical framework to Narnia, and I especially appreciate the book-ending theme of worlds within worlds. I suspect that our reality is not so finite as we percieve, and I enjoy exploring the possibility of fantasy. I may not yet be ready to welcome Christ back into my life, but I hope that, if I continue to act according to my own will while holding good in my heart, I will be delivered from Evil and allowed to experience all that the true kingdom has to offer.",
     completedDate: "November 2025",
     category: "Fiction"
@@ -246,7 +247,7 @@ export const books: Book[] = [
     id: 1,
     title: "What Design Can't Do",
     author: "Silvio Lorusso",
-    cover: "https://www.setmargins.press/wp-content/uploads/2023/07/ABE_20231122_Whatdesigncantdo_042-2500x0-c-default.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://www.setmargins.press/wp-content/uploads/2023/07/ABE_20231122_Whatdesigncantdo_042-2500x0-c-default.jpg",
     summary: "A pessimistic approach to design.",
     completedDate: "November 2025",
     category: "Design"
@@ -255,7 +256,7 @@ export const books: Book[] = [
     id: 2,
     title: "Design is Storytelling",
     author: "Ellen Lupton",
-    cover: "https://cdn.bookey.app/files/publish-book/Design_Is_Storytelling_6556572.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://cdn.bookey.app/files/publish-book/Design_Is_Storytelling_6556572.jpg",
     summary: "A thoughtful exploration of how design creates narratives and guides users through experiences.",
     completedDate: "October 2025",
     category: "Design"
@@ -264,7 +265,7 @@ export const books: Book[] = [
     id: 3,
     title: "Extra Bold",
     author: "Ellen Lupton, Farah Kafei, et al.",
-    cover: "https://imgv2-2-f.scribdassets.com/img/document/694453869/original/6b5b1c3e9c/1706229141?v=1?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://imgv2-2-f.scribdassets.com/img/document/694453869/original/6b5b1c3e9c/1706229141?v=1",
     summary: "A feminist, inclusive approach to graphic design for social change.",
     completedDate: "October 2025",
     category: "Design"
@@ -273,7 +274,7 @@ export const books: Book[] = [
     id: 4,
     title: "The Art of War",
     author: "Sun Tzu",
-    cover: "https://images.booksense.com/images/556/593/9781604593556.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://images.booksense.com/images/556/593/9781604593556.jpg",
     summary: "Ancient military strategy that translates surprisingly well to modern business and design thinking.",
     completedDate: "October 2025",
     category: "Strategy"
@@ -282,7 +283,7 @@ export const books: Book[] = [
     id: 5,
     title: "Arcanum Unbounded",
     author: "Brandon Sanderson",
-    cover: "https://pictures.abebooks.com/inventory/31351128394.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://pictures.abebooks.com/inventory/31351128394.jpg",
     summary: "A collection of short stories from the Cosmere universe, showcasing Sanderson's intricate world-building.",
     completedDate: "September 2025",
     category: "Fiction"
@@ -291,7 +292,7 @@ export const books: Book[] = [
     id: 6,
     title: "The Hitchhiker's Guide to the Galaxy",
     author: "Douglas Adams",
-    cover: "https://m.media-amazon.com/images/I/91t2EXhrJwL._SL1500_.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://m.media-amazon.com/images/I/91t2EXhrJwL._SL1500_.jpg",
     summary: "A hilarious, absurdist journey through space that reminds us not to take anything too seriously.",
     completedDate: "September 2025",
     category: "Fiction"
@@ -300,7 +301,7 @@ export const books: Book[] = [
     id: 7,
     title: "No One Ever Told Us That",
     author: "John Spooner",
-    cover: "https://m.media-amazon.com/images/I/51xQP1XzeeL._SL1360_.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://m.media-amazon.com/images/I/51xQP1XzeeL._SL1360_.jpg",
     summary: "Practical wisdom and life lessons that should have been taught but weren't.",
     completedDate: "September 2025",
     category: "Self-Help"
@@ -309,7 +310,7 @@ export const books: Book[] = [
     id: 8,
     title: "Good to Great",
     author: "Jim Collins",
-    cover: "https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/items/img475.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://image.gramedia.net/rs:fit:0:0/plain/https://cdn.gramedia.com/uploads/items/img475.jpg",
     summary: "An analysis of what separates good companies from truly great ones, with timeless principles for excellence.",
     completedDate: "August 2025",
     category: "Business"
@@ -318,7 +319,7 @@ export const books: Book[] = [
     id: 9,
     title: "Interviewing Users",
     author: "Steve Portigal",
-    cover: "https://m.media-amazon.com/images/I/712lkBWiTDL.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://m.media-amazon.com/images/I/712lkBWiTDL.jpg",
     summary: "A comprehensive guide to conducting effective user research interviews and extracting valuable insights.",
     completedDate: "October 2025",
     category: "Design"
@@ -327,7 +328,7 @@ export const books: Book[] = [
     id: 10,
     title: "The Great Gatsby",
     author: "F. Scott Fitzgerald",
-    cover: "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780743273565/the-great-gatsby-9780743273565_hr.jpg?auto=compress&cs=tinysrgb&w=300&h=400",
+    cover: "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780743273565/the-great-gatsby-9780743273565_hr.jpg",
     summary: "Ive read Gatsby three or four times now, but in the words of ___, it gets better every time.",
     completedDate: "September 2025",
     category: "Fiction"
@@ -336,7 +337,7 @@ export const books: Book[] = [
     id: 11,
     title: "Thinking, Fast and Slow",
     author: "Daniel Kahneman",
-    cover: "https://dansilvestre.com/wp-content/uploads/2021/04/71HXn7NT7DL.jpg&cs=tinysrgb&w=300&h=400",
+    cover: "https://dansilvestre.com/wp-content/uploads/2021/04/71HXn7NT7DL.jpg",
     summary: "Kahneman's insights into cognitive biases have profoundly influenced my user research methodology. Understanding System 1 and System 2 thinking helps me design interfaces that work with, rather than against, human psychology. Essential reading for any designer working on complex systems.",
     completedDate: "Currently Reading",
     category: "Psychology"
