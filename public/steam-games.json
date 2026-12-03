@@ -3,10 +3,10 @@
     {
       "appid": 1086940,
       "name": "Baldur's Gate 3",
-      "playtime_2weeks": 264,
-      "playtime_forever": 10376,
+      "playtime_2weeks": 287,
+      "playtime_forever": 10523,
       "img_icon_url": "d866cae7ea1e471fdbc206287111f1b642373bd9",
-      "playtime_windows_forever": 9093,
+      "playtime_windows_forever": 9240,
       "playtime_mac_forever": 1283,
       "playtime_linux_forever": 0,
       "playtime_deck_forever": 0,
@@ -53,5 +53,5 @@
       "icon_url": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/231350/d3977ec7e73b44c208da4e2a010156d9efd30f0b.jpg"
     }
   ],
-  "updatedAt": "2026-11-25T16:52:00.590Z"
+  "updatedAt": "2026-12-03T06:22:21.471Z"
 }
