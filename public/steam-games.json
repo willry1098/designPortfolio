@@ -25,20 +25,7 @@
       "playtime_deck_forever": 0,
       "header_image": "https://steamcdn-a.akamaihd.net/steam/apps/920210/header.jpg",
       "icon_url": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/920210/568a07f03f8dba0b74c4a02f6ebb43ce5e09075c.jpg"
-    },
-    {
-      "appid": 231350,
-      "name": "3DMark Demo",
-      "playtime_2weeks": 5,
-      "playtime_forever": 268,
-      "img_icon_url": "d3977ec7e73b44c208da4e2a010156d9efd30f0b",
-      "playtime_windows_forever": 212,
-      "playtime_mac_forever": 56,
-      "playtime_linux_forever": 0,
-      "playtime_deck_forever": 0,
-      "header_image": "https://steamcdn-a.akamaihd.net/steam/apps/231350/header.jpg",
-      "icon_url": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/231350/d3977ec7e73b44c208da4e2a010156d9efd30f0b.jpg"
     }
   ],
-  "updatedAt": "2026-12-06T06:02:49.691Z"
+  "updatedAt": "2026-12-06T19:55:17.494Z"
 }
