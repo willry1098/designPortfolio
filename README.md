@@ -14,13 +14,13 @@ npm run typecheck   # must pass: CI runs it before deploying
 npm run build       # production build into dist/
 ```
 
-Local dev needs a `.env` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for `/city-manager` and `npm run export-cities`. The `/map` page itself reads the static `public/cities.json`.
+No `.env` or backend is needed for local dev. The `/map` page reads `public/cities.json`; edit that file to change the cities.
 
 ## Where content lives
 
 - **Project case studies:** `src/data/projectsData.ts`
 - **Bookshelf:** `src/data/booksData.ts`, synced from a Google Sheet with `python3 customScripts/update_bookshelf.py`
 - **Steam "recently played":** `public/steam-games.json`, refreshed every 6 hours by `.github/workflows/update-steam-games.yml`
-- **Images, PDFs, video:** `public/`
+- **Images, PDFs, video:** `public/`, grouped into `projects/<project id>/`, `about/`, `map/` and `covers/` (see CLAUDE.md)
 
 See `CLAUDE.md` for architecture notes and conventions.

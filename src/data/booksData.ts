@@ -32,7 +32,7 @@ export const books: Book[] = [
     id: 17,
     title: "Nudge (The Final Edition)",
     author: "Thaler, Richard; Sunstein, Cass",
-    cover: "",
+    cover: "covers/nudge-the-final-edition.webp",
     summary: "I wouldn\u2019t expect to hear Don Norman referenced in the final edition of this book, but I enjoyed it as both extension of my studies in behavioral economics and human center design. This takes a great wise home, understand behavior and motivation, and I appreciated it, ensuring on human behavior, other than numerical analysis.",
     completedDate: "July 2026",
     category: "Psychology"
@@ -41,7 +41,7 @@ export const books: Book[] = [
     id: 18,
     title: "Mistborn: The Lost Metal",
     author: "Brandon Sanderson",
-    cover: "",
+    cover: "covers/mistborn-the-lost-metal.webp",
     summary: "As was true from the first pages of \"The Alloy of Law,' Sanderson maintained the energy of Mistnorn era one throughout the Wax and Wayne series. And even though I struggled to relate to cosmic threats, I still adored the story. The creation of the Cosmere comes a little heavy-handed at times though I suspect it reads more tactfully once I've made my way through the storm light archives. So I'm glad I have plenty to look forward to.",
     completedDate: "June 2026",
     category: "Fantasy"
@@ -59,7 +59,7 @@ export const books: Book[] = [
     id: 20,
     title: "Rationality: What It Is, Why It Seems Scarce, Why It Matters",
     author: "Steven Pinker",
-    cover: "",
+    cover: "covers/rationality-what-it-is-why-it-seems-scarce-why-it-matters.webp",
     summary: "While it may be a touch heavy on practical analysis of statistics (especially so in audiobook format), and a bit light on novel discoveries in behavioral economics, I still enjoyed the book. Just don't listen to it unless you do so with a sheet of paper, pen, and calculator nearby.",
     completedDate: "June 2026",
     category: "Psychology"
@@ -77,7 +77,7 @@ export const books: Book[] = [
     id: 22,
     title: "Mistborn: The Alloy of Law",
     author: "Brandon Sanderson",
-    cover: "",
+    cover: "covers/mistborn-the-alloy-of-law.webp",
     summary: "I thought about waiting until the end of the saga to write my summary note, but I couldn't help myself. I forgot how much I loved Sanderson's pacing, his witty characters, and the Mistborne universe. W&W preserves all the fun of the first saga while improving the humor and dialog. I'm looking forward to the rest.",
     completedDate: "May 2026",
     category: "Fantasy"
@@ -86,7 +86,7 @@ export const books: Book[] = [
     id: 23,
     title: "The Wide Wide Sea",
     author: "Hampton Sides",
-    cover: "",
+    cover: "covers/the-wide-wide-sea.webp",
     summary: "While it may not have served in a manual of leadership as expected (this may not have even been the book about Cpt. Cook that my dad read), this was an engaging account of maritime adventures, perfect for cold stormy commutes to school and back.",
     completedDate: "May 2026",
     category: "History"
@@ -95,7 +95,7 @@ export const books: Book[] = [
     id: 24,
     title: "Neuromancer",
     author: "William Gibson",
-    cover: "",
+    cover: "covers/neuromancer.webp",
     summary: "I certainly appreciate Neuromancer's work in establishing the cyberpunk genre, and I found the world building to be rich and entertaining. That said, I thought the fragmented and disjointed style of the narrative to take away from my immersion. Rather than slipping into an alternate reality, I felt as though I had to work to maintain a sense of cohesion amongst the colorful and chaotic background of Gibson's future.",
     completedDate: "April 2026",
     category: "Science Fiction"
@@ -113,7 +113,7 @@ export const books: Book[] = [
     id: 26,
     title: "Building a StoryBrand 2.0: Clarify Your Message So Customers Will Listen",
     author: "Donald Miller",
-    cover: "",
+    cover: "covers/building-a-storybrand-2-0-clarify-your-message-so-customers.webp",
     summary: "Although the book is a little heavy-handed and selling itself, I am a sucker for anything which package is learning within a narrative arc. I found the guiding questions to be more informative than the anecdotes, but it was still an enjoyable read overall.",
     completedDate: "April 2026",
     category: "Business"

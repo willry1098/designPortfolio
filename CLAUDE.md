@@ -4,13 +4,13 @@ Live at https://willry1098.github.io/designPortfolio/ (GitHub: `willry1098/desig
 
 ## 1. Stack & Architecture
 - **Plain React 18 + Vite** (bootstrapped from Bolt.new's starter). Not Next.js — no `app/`/`pages/` dir, no SSR.
-- **Routing:** `react-router-dom` v7, classic `<BrowserRouter>` + `<Routes>` in [src/App.tsx](src/App.tsx). Routes: `/`, `/projects`, `/gallery`, `/projects/:id`, `/about`, `/bookshelf`, `/map`, `/city-manager`.
-- **Deploy:** GitHub Pages via [.github/workflows/deploy.yml](.github/workflows/deploy.yml): `npm ci` → `npm run lint` → `npm run typecheck` → `npm run build` (with `GITHUB_PAGES=true` and `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` from repo secrets). Runs on push to `main` and on manual dispatch. **Lint or typecheck failures block the deploy.** `vite.config.ts` switches `base` between `/` and `/designPortfolio/` off `GITHUB_PAGES`.
+- **Routing:** `react-router-dom` v7, classic `<BrowserRouter>` + `<Routes>` in [src/App.tsx](src/App.tsx). Routes: `/`, `/projects`, `/gallery`, `/projects/:id`, `/about`, `/bookshelf`, `/map`, `/nextnow`.
+- **Deploy:** GitHub Pages via [.github/workflows/deploy.yml](.github/workflows/deploy.yml): `npm ci` → `npm run lint` → `npm run typecheck` → `npm run build` (with `GITHUB_PAGES=true`). Runs on push to `main` and on manual dispatch. **Lint or typecheck failures block the deploy.** `vite.config.ts` switches `base` between `/` and `/designPortfolio/` off `GITHUB_PAGES`.
 - **Content sources:**
   - Project case studies: static data in [src/data/projectsData.ts](src/data/projectsData.ts) — the de facto CMS.
-  - Bookshelf: [src/data/booksData.ts](src/data/booksData.ts), synced from William's reading-log Google Sheet by [customScripts/update_bookshelf.py](customScripts/update_bookshelf.py) (run manually; `--backfill-covers` retries missing cover art). Don't hand-edit entries the script manages without telling William.
+  - Bookshelf: [src/data/booksData.ts](src/data/booksData.ts), synced from William's reading-log Google Sheet by [customScripts/update_bookshelf.py](customScripts/update_bookshelf.py) (run manually; `--backfill-covers` retries missing cover art). When no online source has a cover, the script falls back to a hand-added image in `customScripts/bookCovers/` named by ISBN (kept out of `public/` so the originals don't deploy). Don't hand-edit entries the script manages without telling William.
   - Steam "recently played": static [public/steam-games.json](public/steam-games.json), refreshed every 6 hours by [.github/workflows/update-steam-games.yml](.github/workflows/update-steam-games.yml) running [scripts/fetch-steam-games.mjs](scripts/fetch-steam-games.mjs) (`STEAM_API_KEY` secret). The script only rewrites the file when the games change; when it does, the workflow commits as `github-actions[bot]` and starts the deploy workflow itself (pushes made with `GITHUB_TOKEN` don't trigger `on: push`). Expect frequent bot commits on `main`: pull before pushing.
-  - D&D interactive map: `/map` reads the static [public/cities.json](public/cities.json), a snapshot of the Supabase `cities` table (schema in [supabase/migrations/](supabase/migrations/)). Supabase (`@supabase/supabase-js`, [src/lib/supabase.ts](src/lib/supabase.ts)) is now only the editing backend for `/city-manager`: after editing cities there, run `npm run export-cities` ([scripts/export-cities.mjs](scripts/export-cities.mjs), reads `.env`) and commit the JSON. The map went down in Nov 2026 when the free-tier Supabase project was paused for inactivity; the static file keeps it independent of that. There are no Supabase Edge Functions anymore (the old Steam proxy was replaced by the static fetch above).
+  - D&D interactive map: `/map` reads [public/cities.json](public/cities.json), edited by hand (the `City` interface in [MapPage.tsx](src/components/MapPage.tsx) describes each entry; `x`/`y` are positions on the map image, `banner_image` a path under `public/`). The site has no backend: Supabase (and its `/city-manager` editor and `export-cities` script) was removed in Dec 2026, so there is no database, `.env` or build-time secret.
 - **No animation library, no UI-primitive library** (no Framer Motion/GSAP, no Radix/shadcn). Motion = Tailwind `transition-*`/`animate-*` utilities + CSS `@keyframes` in [src/index.css](src/index.css) + manual `setTimeout` state. Icons = `lucide-react` only.
 - **State:** local `useState`/`useEffect` only, no Redux/Zustand/Context.
 
@@ -41,7 +41,7 @@ Live at https://willry1098.github.io/designPortfolio/ (GitHub: `willry1098/desig
 - `src/components/` is **flat, no subfolders**, even for large files (`ProjectDetailPage.tsx` is ~590 lines and inlines its sub-components rather than splitting them out). Match this flat style unless asked to restructure.
 - Imports are relative; no path aliases configured.
 - Asset paths: use `getAssetPath()` from [src/lib/assets.ts](src/lib/assets.ts) (prefixes `import.meta.env.BASE_URL`, passes through `http` URLs) — this is the correct pattern, though several existing components inline `` `${import.meta.env.BASE_URL}...` `` instead. Prefer `getAssetPath()` in new code.
-- **Asset filenames:** lowercase/camelCase, no spaces (e.g. `pamperedChef-hero.jpg`, `chapel-row-markers-hero.jpg`). Spaces in URLs break easily.
+- **Asset filenames:** lowercase/camelCase, no spaces (e.g. `projects/chapel-row-markers/laser-cut-plaques.jpg`). Spaces in URLs break easily. Name files for what they show, not camera-roll names like `IMG_1234.jpg`.
 - Strings in `projectsData.ts` are single-quoted: escape `'` as `\'`, but don't escape `"` (lint rejects `\"`).
 
 ## 4. Dev Workflow
@@ -60,9 +60,15 @@ python3 customScripts/update_bookshelf.py   # sync bookshelf from the Google She
 - `main` gets bot commits from the Steam workflow; `git pull` before committing to avoid needless merge commits.
 
 ## 5. Repo Hygiene Notes
-- `.gitignore` covers `node_modules`, `dist`, `.env`, `.DS_Store`, and the local fact-sheet link. None of those are tracked. `.env` holds the Supabase URL + anon key for local dev (a publishable key, safe under RLS); CI gets them from repo secrets.
-- **`public/` images that look unused may not be.** The city banners (`bergen.png`, `cortis.png`, `galurn.png`, `lilonia.png`, `palmyra.png`, `rema.png`, `scorne.png`, `tolta.png`, `tratria.png`) aren't referenced anywhere in `src/` but are almost certainly the `banner_image` URLs stored in the Supabase `cities` table (unverified: the rows live in Supabase, not the repo). `404.html` is the GitHub Pages SPA fallback. Check both before deleting anything.
-- **`public/` is large (~134 MB), which slows clones and deploys.** The biggest files are the two cookbook PDFs (~20 MB each), `chapel-demo.mp4` (~15 MB), and several 4–6 MB JPGs. Compressing them (e.g. resizing JPGs to ~2400 px wide, re-exporting PDFs at screen resolution) is the main remaining cleanup. Ask William before replacing any media.
+- `.gitignore` covers `node_modules`, `dist`, `.env`, `.DS_Store`, and the local fact-sheet link. None of those are tracked. Nothing needs a `.env` anymore; the only secret in use is `STEAM_API_KEY`, a GitHub repo secret for the Steam workflow.
+- **`public/` layout** (grouped by where a file appears on the site):
+  - Root: only files with fixed URLs or tooling that writes them: `404.html` (GitHub Pages SPA fallback), `cities.json`, `steam-games.json`, `personalLogoV2.svg`/`personalLogoV2grey.svg` (favicon; also loaded by `404.html` and `eve/*.html`), and `RYAN_WILLIAM_designResume.pdf` (kept at root because its direct URL may be shared outside the site). `eve/` holds the unlisted Eve pages, also at fixed URLs.
+  - `projects/<project id>/`: every image, video and PDF for one case study, the folder named after the project's `id` in `projectsData.ts` (Cerca Mare's player portraits are in `projects/cerca-mare/characters/`).
+  - `about/`: headshot (also used by `/nextnow`) and the Medium icon.
+  - `map/`: `cerca-mare-map.jpeg` (used by `/map` and the Cerca Mare case study) and `cities/`, the nine city banners. Each is referenced by its city's `banner_image` in `cities.json`, so update that when moving or renaming one.
+  - `covers/`: bookshelf covers, generated by `update_bookshelf.py`; don't hand-edit.
+- **Nothing in `public/` is unused** as of Dec 2026 (audited). Before deleting a file, grep for its name across `src/`, `index.html`, `public/*.json` and `public/**/*.html`.
+- **`public/` is large (~134 MB), which slows clones and deploys.** The biggest files are the two cookbook PDFs in `projects/cookbooks/` (~20 MB each), `projects/chapel-app/demo.mp4` (~15 MB), and several 3–5 MB JPGs (mostly `projects/pampered-chef-showcase/`). Compressing them (e.g. resizing JPGs to ~2400 px wide, re-exporting PDFs at screen resolution) is the main remaining cleanup. Ask William before replacing any media.
 - `sectionRefs` in `ProjectDetailPage.tsx` is still populated by `ref` callbacks but no longer read (the old side timeline nav was removed). Harmless; remove it if you're editing that area.
 
 ## 6. Working Guidelines

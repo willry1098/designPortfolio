@@ -58,7 +58,7 @@ const AboutPage: React.FC = () => {
           <div className="order-2 md:order-1">
             <div className="relative">
               <img
-                src={`${import.meta.env.BASE_URL}headshot_small.jpg`}
+                src={`${import.meta.env.BASE_URL}about/headshot.jpg`}
                 alt="William Ryan"
                 className="w-full h-100 object-cover rounded-lg shadow-lg"
               />
@@ -102,7 +102,7 @@ const AboutPage: React.FC = () => {
               </a>
               <a href="https://medium.com/@williamryan2027" className="p-3 bg-slate-gray/10 rounded-lg text-slate-gray hover:text-signal-blue hover:bg-signal-blue/10 transition-all duration-300">
                 <img
-                  src={`${import.meta.env.BASE_URL}medium.png`}
+                  src={`${import.meta.env.BASE_URL}about/medium-icon.png`}
                   alt="Medium"
                   className="w-5 h-5"
                 />

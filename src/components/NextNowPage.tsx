@@ -797,7 +797,7 @@ const NextNowPage: React.FC = () => {
         <section id="who" className="scroll-mt-4 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
           <div className="grid gap-8 md:grid-cols-[auto,1fr] md:items-start">
             <img
-              src={getAssetPath('headshot_small.jpg')}
+              src={getAssetPath('about/headshot.jpg')}
               alt="William Ryan"
               className="h-28 w-28 sm:h-36 sm:w-36 rounded-2xl object-cover shadow-md"
             />

@@ -22,6 +22,11 @@ page shows a typographic fallback tile. Sources are tried in this order:
   3. The book's existing remote cover URL in booksData.ts, if it has one
   4. Open Library search, by title + author surname
   5. Google Books, by ISBN, then by title + author
+  6. A backup image in customScripts/bookCovers/ named by the sheet's ISBN
+     (e.g. 9780143137009.jpg; any image format Pillow reads, ISBN-10 or -13)
+
+To add a cover the lookups can't find, drop it in customScripts/bookCovers/ named
+by its ISBN and run --backfill-covers.
 
 To fetch covers for books that don't have a local one yet (empty, still a
 remote URL, or the file is missing), without syncing anything else:
@@ -62,6 +67,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 BOOKS_DATA_PATH = REPO_ROOT / "src" / "data" / "booksData.ts"
 PUBLIC_DIR = REPO_ROOT / "public"
 COVERS_DIR = PUBLIC_DIR / "covers"
+BACKUP_COVERS_DIR = Path(__file__).resolve().parent / "bookCovers"  # hand-added fallbacks, named <ISBN>.<ext>
 COVER_PATH_PREFIX = "covers/"
 
 COVER_SIZE = (400, 600)  # 2:3, ~2x the rendered tile width
@@ -128,6 +134,20 @@ def clean_summary(raw):
 def clean_isbn(raw):
     isbn = re.sub(r"[^0-9Xx]", "", raw or "").upper()
     return isbn if len(isbn) in (10, 13) else ""
+
+
+def isbn_variants(isbn):
+    """The ISBN plus its ISBN-10/ISBN-13 twin, so a backup file named either way matches."""
+    variants = {isbn}
+    if len(isbn) == 10:
+        core = "978" + isbn[:9]
+        total = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(core))
+        variants.add(core + str((10 - total % 10) % 10))
+    elif len(isbn) == 13 and isbn.startswith("978"):
+        core = isbn[3:12]
+        check = (11 - sum(int(d) * (10 - i) for i, d in enumerate(core)) % 11) % 11
+        variants.add(core + ("X" if check == 10 else str(check)))
+    return variants
 
 
 def date_sort_key(date_str):
@@ -272,8 +292,21 @@ def google_books_urls(isbn, title, author):
                 break
 
 
+def backup_cover(isbn):
+    """A hand-added cover in customScripts/bookCovers/ named by ISBN (e.g. 9780143137009.jpg), or None."""
+    if not isbn or not BACKUP_COVERS_DIR.is_dir():
+        return None
+    wanted = isbn_variants(isbn)
+    for path in sorted(BACKUP_COVERS_DIR.iterdir()):
+        # Name up to the first dot, so "9780765391193.jpg.webp" still matches.
+        stem = re.sub(r"[^0-9X]", "", path.name.split(".")[0].upper())
+        if path.is_file() and not path.name.startswith(".") and stem in wanted:
+            return path
+    return None
+
+
 def cover_candidates(title, author, isbn, override, existing):
-    """Yield (source label, image URL) pairs, best first. Lookups run lazily."""
+    """Yield (source label, image URL or local Path) pairs, best first. Lookups run lazily."""
     if override:
         yield "sheet Cover URL", override
     if isbn:
@@ -285,6 +318,9 @@ def cover_candidates(title, author, isbn, override, existing):
         yield "Open Library (search)", url
     for url in google_books_urls(isbn, title, author):
         yield "Google Books", url
+    backup = backup_cover(isbn)
+    if backup:
+        yield f"backup ({backup.relative_to(REPO_ROOT)})", backup
 
 
 def save_cover(image_bytes, dest):
@@ -313,14 +349,17 @@ def localize_cover(title, author, isbn="", override="", existing="", force=False
     if dest.exists() and not force:
         return rel_path, "already downloaded", None
 
-    for label, url in cover_candidates(title, author, isbn, override, existing):
-        try:
-            data = http_get(url)
-        except Exception as e:
-            print(f"    {label}: download failed ({e})")
-            continue
-        finally:
-            time.sleep(REQUEST_PAUSE)
+    for label, source in cover_candidates(title, author, isbn, override, existing):
+        if isinstance(source, Path):
+            data = source.read_bytes()
+        else:
+            try:
+                data = http_get(source)
+            except Exception as e:
+                print(f"    {label}: download failed ({e})")
+                continue
+            finally:
+                time.sleep(REQUEST_PAUSE)
         if not data:
             continue
         try:
@@ -381,7 +420,8 @@ def print_cover_report(fixed, warned, missing):
             print(f"  - {title}: {warning}")
     if missing:
         print(f"\nNo cover found for {len(missing)} book(s); they show the text fallback tile.")
-        print("Add a 'Cover URL' (or fix the ISBN) in the sheet, then run --backfill-covers:")
+        print("Add a 'Cover URL' (or fix the ISBN) in the sheet, or save an image as")
+        print("customScripts/bookCovers/<ISBN>.jpg, then run --backfill-covers:")
         for title in missing:
             print(f"  - {title}")
 

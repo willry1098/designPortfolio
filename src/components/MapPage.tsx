@@ -2,8 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import InteractiveMap from './InteractiveMap';
-import type { City } from '../lib/supabase';
 import { getAssetPath } from '../lib/assets';
+
+/** One entry in public/cities.json, the hand-edited source for the map. */
+interface City {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  banner_image: string;
+  description: string;
+  ruler: string;
+  ideology: string;
+  date_first_visited: string;
+}
 
 const MapPage: React.FC = () => {
   const [cities, setCities] = useState<City[]>([]);
@@ -18,9 +30,7 @@ const MapPage: React.FC = () => {
     try {
       setLoading(true);
       setError(null);
-      // Static snapshot of the Supabase `cities` table, regenerated with
-      // `npm run export-cities` (scripts/export-cities.mjs). Reading a file
-      // instead of Supabase keeps the map up even if the project gets paused.
+      // City data lives in public/cities.json; edit that file to change the map.
       const response = await fetch(getAssetPath('cities.json'));
       if (!response.ok) {
         throw new Error(`Failed to fetch cities: ${response.status} ${response.statusText}`);
@@ -87,7 +97,7 @@ const MapPage: React.FC = () => {
       </div>
 
       <InteractiveMap
-        mapImage={getAssetPath('/cercaMareMap.jpeg')}
+        mapImage={getAssetPath('/map/cerca-mare-map.jpeg')}
         cities={mapCities}
       />
     </div>
