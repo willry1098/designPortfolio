@@ -76,7 +76,7 @@ const Projects: React.FC = () => {
               >
                 <img
                   src={projects[currentProject].heroImage}
-                  alt={projects[currentProject].title}
+                  alt={projects[currentProject].heroImageAlt ?? projects[currentProject].title}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>

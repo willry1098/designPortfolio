@@ -106,6 +106,78 @@ img {
   max-width: 100%;
   height: auto;
 }
+/* The workbench: evenly spaced holes for the pegboard section */
+.pegboard {
+  background-color: rgb(220 190 160 / 0.3);
+  background-image: radial-gradient(rgb(28 28 69 / 0.18) 2.5px, transparent 3px);
+  background-size: 32px 32px;
+}
+
+/* Blueprint paper, for workbench projects that are only drawings so far */
+.blueprint {
+  background-color: rgb(28 28 69);
+  background-image:
+    linear-gradient(rgb(245 245 250 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(245 245 250 / 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Inlined case-study figures (src/data/figures): the site's colors and type */
+.case-figure {
+  --fig-ink: rgb(28 28 69);
+  --fig-muted: rgb(96 105 130);
+  --fig-accent: rgb(72 120 255);
+  --fig-line: rgb(96 105 130 / 0.35);
+  --fig-surface: transparent;
+  --fig-plot: white;
+  --fig-wash-a: rgb(72 120 255 / 0.3);
+  --fig-display: 'Inter', sans-serif;
+  --fig-text: 'Inter', sans-serif;
+  display: block;
+}
+
+.case-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A card coming off the pegboard, or going back */
+::view-transition-group(workbench-card) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.spigot-handle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* A quarter turn, seen from the side */
+.spigot-handle-on {
+  transform: scaleX(0.35);
+}
+
+.spigot-drop {
+  animation: spigotDrip 1.4s ease-in infinite;
+}
+
+@keyframes spigotDrip {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
 /* "How this application was built" (NextNowPage): stage details reveal in place */
 @keyframes stageIn {
   from {
@@ -124,7 +196,8 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .stage-in,
-  .animate-fade-in {
+  .animate-fade-in,
+  .spigot-drop {
     animation: none;
   }
 }

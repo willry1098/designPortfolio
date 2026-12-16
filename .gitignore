@@ -8,3 +8,9 @@ dist
 
 # Python bytecode
 __pycache__/
+
+# Thesis handoff folder: holds notes marked not for publication
+tempThesis/
+
+# Draft screenshots saved by the Claude app
+Claude outputs/

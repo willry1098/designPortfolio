@@ -306,7 +306,7 @@ const NextNowPage: React.FC = () => {
             </span>
           </Link>
 
-          <div className="flex items-center gap-5 sm:gap-8">
+          <div className="flex items-center gap-4 sm:gap-8 text-sm sm:text-base">
             <Link to="/" className="text-slate-gray hover:text-deep-indigo font-medium">
               work
             </Link>
@@ -314,7 +314,10 @@ const NextNowPage: React.FC = () => {
               about
             </Link>
             <Link to="/bookshelf" className="text-slate-gray hover:text-deep-indigo font-medium">
-              the bookshelf
+              <span className="hidden sm:inline">the </span>bookshelf
+            </Link>
+            <Link to="/workbench" className="text-slate-gray hover:text-deep-indigo font-medium">
+              <span className="hidden sm:inline">the </span>workbench
             </Link>
           </div>
         </div>

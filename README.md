@@ -20,7 +20,8 @@ No `.env` or backend is needed for local dev. The `/map` page reads `public/citi
 
 - **Project case studies:** `src/data/projectsData.ts`
 - **Bookshelf:** `src/data/booksData.ts`, synced from a Google Sheet with `python3 customScripts/update_bookshelf.py`
+- **Workbench:** `src/data/workbenchData.ts` (cards on the pegboard, for projects in progress and ones not started)
 - **Steam "recently played":** `public/steam-games.json`, refreshed every 6 hours by `.github/workflows/update-steam-games.yml`
-- **Images, PDFs, video:** `public/`, grouped into `projects/<project id>/`, `about/`, `map/` and `covers/` (see CLAUDE.md)
+- **Images, PDFs, video:** `public/`, grouped into `projects/<project id>/`, `workbench/<project id>/`, `about/`, `map/` and `covers/` (see CLAUDE.md)
 
 See `CLAUDE.md` for architecture notes and conventions.

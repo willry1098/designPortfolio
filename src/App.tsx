@@ -5,6 +5,7 @@ import ProjectsGallery from './components/ProjectsGallery';
 import ProjectDetailPage from './components/ProjectDetailPage';
 import AboutPage from './components/AboutPage';
 import Bookshelf from './components/Bookshelf';
+import Workbench from './components/Workbench';
 import MapPage from './components/MapPage';
 import NextNowPage from './components/NextNowPage';
 
@@ -18,6 +19,7 @@ function App() {
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/bookshelf" element={<Bookshelf />} />
+        <Route path="/workbench" element={<Workbench />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/nextnow" element={<NextNowPage />} />
       </Routes>

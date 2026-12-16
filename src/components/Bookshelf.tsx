@@ -36,12 +36,12 @@ const Bookshelf: React.FC = () => {
               alt="William Ryan Logo"
               className="w-8 h-8"
             />
-            <span className="text-xl font-bold text-deep-indigo hover:text-signal-blue transition-colors">
+            <span className="hidden sm:inline text-xl font-bold text-deep-indigo hover:text-signal-blue transition-colors">
               william ryan
             </span>
           </Link>
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-4 sm:gap-8 text-sm sm:text-base">
             <Link
               to="/"
               className="text-slate-gray hover:text-deep-indigo font-medium"
@@ -58,7 +58,13 @@ const Bookshelf: React.FC = () => {
               to="/bookshelf"
               className="text-slate-gray hover:text-deep-indigo font-medium"
             >
-              the bookshelf
+              <span className="hidden sm:inline">the </span>bookshelf
+            </Link>
+            <Link
+              to="/workbench"
+              className="text-slate-gray hover:text-deep-indigo font-medium"
+            >
+              <span className="hidden sm:inline">the </span>workbench
             </Link>
           </div>
         </div>

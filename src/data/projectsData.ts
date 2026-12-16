@@ -1,4 +1,7 @@
 import { getAssetPath } from '../lib/assets';
+import attentionTallySvg from './figures/attention-tally.svg?raw';
+import effortMapSvg from './figures/effort-map.svg?raw';
+import needsOverlapSvg from './figures/needs-overlap.svg?raw';
 
 export interface Player {
   name: string;
@@ -6,9 +9,21 @@ export interface Player {
   description: string;
 }
 
+export interface SectionCard {
+  label?: string;
+  title: string;
+  content: string;
+  // The line the card builds to, e.g. what a sprint led to, or what an insight rests on
+  footer?: { label: string; text: string };
+}
+
 export interface ProjectSection {
   type:
     | 'text'
+    | 'cards'
+    | 'table'
+    | 'figure'
+    | 'chips'
     | 'image'
     | 'split'
     | 'quote'
@@ -36,6 +51,34 @@ export interface ProjectSection {
   pdfPosition?: 'left' | 'right';
   players?: Player[];
   disclaimer?: string;
+  lead?: boolean; // text: larger type, for an opening statement
+  cards?: SectionCard[];
+  headers?: string[]; // table: the first column names each row
+  rows?: string[][];
+  chips?: Array<{ label: string; highlight?: boolean }>;
+  // figure: one `svg` or `image`, or a row of `images`
+  svg?: string;
+  caption?: string;
+  enlarge?: boolean;
+  // figure: what phones show in place of an SVG with small labels
+  bars?: Array<{ label: string; value: number; total: number; highlight?: boolean }>;
+  lists?: Array<{ title: string; items: string[]; underlined?: string[] }>;
+  phoneNote?: string;
+}
+
+// The story in one screen: the project brief, what it means, and what's next, beside the paper itself
+export interface ProjectGlance {
+  paper: { title: string; meta: string; cover: string; coverAlt: string; pdf: string };
+  brief: Array<{ label: string; text: string }>;
+  meaning: { text: string; points: Array<{ title: string; text: string }> };
+  next: string;
+}
+
+// One part of a long case study, closed until a reader opens it
+export interface ProjectChapter {
+  title: string;
+  summary: string;
+  sections: ProjectSection[];
 }
 
 export interface Project {
@@ -50,6 +93,19 @@ export interface Project {
   team: string;
   tags: string[];
   headerQuote?: string;
+  draft?: boolean; // shows in `npm run dev` only, never in a production build
+  status?: string; // closing line, for a project that isn't finished
+  heroImageAlt?: string;
+  heroCaption?: string;
+  darkenHero?: boolean; // for a hero photo too bright to read the title over
+  program?: string;
+  caseStudy?: string;
+  methods?: string;
+  glance?: ProjectGlance; // leads the project page in place of `overview`; cards still use `overview`
+  chapters?: ProjectChapter[]; // folds a long case study; shown before any `sections`
+  disclaimer?: string; // shown under the hero and again at the end
+  metaTitle?: string;
+  metaDescription?: string;
   hcdPhases: {
     // Non-HCD story sections, rendered before the HCD phases (see ProjectDetailPage)
     theory?: ProjectSection[];
@@ -69,6 +125,357 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'dynamic-dioramas',
+    title: 'Dynamic Dioramas',
+    subtitle: 'Dioramas don\'t lack families\' attention. What families lack is the time and support to turn that attention into shared meaning before the child moves on.',
+    category: 'Part 1 of 2: Research',
+    heroImage: getAssetPath('/projects/dynamic-dioramas/orangutan-diorama.webp'),
+    heroImageAlt: 'Museum diorama of orangutans in a forest canopy. One reaches a long arm toward a young orangutan hanging from a branch, with spiky durian fruit in the leaves above.',
+    heroCaption: 'Orangutan diorama, Mammals Hall, Field Museum, Chicago.',
+    darkenHero: true,
+    metaTitle: 'Dynamic Dioramas: researching how families use museum dioramas',
+    metaDescription: 'A thesis research case study on museum dioramas and families: what 21 visitor groups did at one diorama, three insights, and the concept they led to.',
+    overview: 'At a museum diorama, everyone looked and almost no one asked a question. I went to find out why.',
+    role: 'Solo designer and researcher',
+    duration: 'Part 1: October to December 2026. Part 2: January to March 2027',
+    team: 'Solo master\'s thesis',
+    program: 'MS in Engineering, Design, and Innovation, Segal Design Institute, Northwestern University',
+    caseStudy: 'Dioramas at the Field Museum, Chicago',
+    methods: 'Literature scan, behavioral observation, interviews, personas, jobs to be done, journey mapping, sketching',
+    tags: ['Exhibit research', 'Visitor observation', 'Human-centered design'],
+    glance: {
+      paper: {
+        title: 'Attention Management and Meaning-Making with Families at Natural History Dioramas',
+        meta: 'Research paper, 15 pages',
+        cover: getAssetPath('/projects/dynamic-dioramas/paper-cover.webp'),
+        coverAlt: 'First page of the paper, with its title, abstract, and introduction.',
+        pdf: getAssetPath('/projects/dynamic-dioramas/families-at-dioramas-paper.pdf')
+      },
+      brief: [
+        {
+          label: 'Challenge',
+          text: 'Dioramas are good at catching attention. What a family learns from one depends on what a parent can explain on the spot, at a child\'s pace.'
+        },
+        {
+          label: 'Question',
+          text: 'How might we turn the stop families already make at a diorama into a question they explore together, within the few seconds they give it?'
+        },
+        {
+          label: 'What I did',
+          text: 'I scanned 89 sources, made six site visits, ran seven interviews, and tallied how 21 groups behaved at one diorama.'
+        },
+        {
+          label: 'What I found',
+          text: 'The parent does the interpreting, not the label, and a fast-moving child leaves little time for it.'
+        }
+      ],
+      meaning: {
+        text: 'Keep the child engaged at the case for longer, lighten the parent\'s teaching load, and leave the scene itself alone.',
+        points: [
+          { title: 'Start with the child.', text: 'Give them something to do at the glass that pays off in seconds.' },
+          { title: 'Let the parent join at a glance.', text: 'They shouldn\'t have to read first and then relay.' },
+          { title: 'Lead with the question families already ask.', text: '"Is it real, and how did it get here?" is a ready hook.' },
+          { title: 'Hold attention without taking it from the specimen.', text: 'Send eyes back into the case, not to a screen.' },
+          { title: 'Leave the box alone.', text: 'Design the space in front of the scene, not the scene.' }
+        ]
+      },
+      next: 'A hunt for ideas instead of animals, to be tested in winter 2027 as an app and as a paper field guide. It\'s a concept, not yet built or tested.'
+    },
+    status: 'Part 2 of 2: Prototype and test. Starts January 2027.',
+    disclaimer: 'Independent student case study. Not affiliated with or sponsored by the Field Museum.',
+    hcdPhases: {},
+    outcome: '',
+    chapters: [
+      {
+        title: 'Dioramas earn the look, but not the conversation',
+        summary: 'The problem, and why it matters.',
+        sections: [
+          {
+            type: 'text',
+            lead: true,
+            content: 'Dioramas draw people in. What a family learns there depends on what a parent can explain on the spot, at a child\'s pace, and the label is rarely used. So most stops end at looking.\n\nThat\'s a problem for museums too. A diorama takes space, money, and care to keep, and a stop that ends at looking makes its value hard to show.'
+          },
+          {
+            type: 'text',
+            subtitle: 'Why it matters',
+            content: 'You can learn about an orangutan anywhere. A museum adds the real thing, the fun, and space for kids to lead.\n\nDioramas have the real thing. They should deliver all three: **fun, learning, and autonomy.**'
+          }
+        ]
+      },
+      {
+        title: 'Three sprints, three decisions',
+        summary: 'How the evidence moved the project.',
+        sections: [
+          {
+            type: 'cards',
+            cards: [
+              {
+                title: 'Sprint 1: Frame',
+                content: 'A first scan of 32 sources, a research plan, and a working hypothesis.',
+                footer: { label: 'Led to', text: 'Families as the lead users.' }
+              },
+              {
+                title: 'Sprint 2: Discover',
+                content: 'Site visits, behavioral observation, and interviews with families, learning-sciences experts, and museum professionals.',
+                footer: { label: 'Led to', text: 'The parent as the interpreter.' }
+              },
+              {
+                title: 'Sprint 3: Define',
+                content: 'Findings, personas, and frameworks, pulled together into three insights.',
+                footer: { label: 'Led to', text: 'Nine questions to design for.' }
+              }
+            ]
+          },
+          {
+            type: 'stats',
+            stats: [
+              { label: 'sources scanned', value: '89' },
+              { label: 'site visits, three to the Field Museum and three to the Shedd Aquarium for comparison', value: '6' },
+              { label: 'interviews', value: '7' },
+              { label: 'groups tallied at one diorama', value: '21' }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Everyone looked. Two asked.',
+        summary: 'A 20-minute tally at one diorama, and the anatomy of a stop.',
+        sections: [
+          {
+            type: 'text',
+            content: 'I sat on a bench in the Mammals Hall for 20 minutes and tallied every group that passed the orangutan diorama. All 21 looked. Thirteen stopped for three seconds or more. Five read the label, and two asked a question.'
+          },
+          {
+            type: 'figure',
+            svg: attentionTallySvg,
+            imageAlt: 'Bar chart of 21 visitor groups at one diorama: 21 looked, 13 stopped for three seconds or more, 5 read the label, and 2 asked a question.',
+            caption: 'One session, one diorama, and one observer. Nine groups also talked, but the tally didn\'t separate talk about the scene from other talk.',
+            bars: [
+              { label: 'Looked', value: 21, total: 21 },
+              { label: 'Stopped for 3 seconds or more', value: 13, total: 21 },
+              { label: 'Read the label', value: 5, total: 21 },
+              { label: 'Asked a question', value: 2, total: 21, highlight: true }
+            ],
+            phoneNote: 'Groups of visitors, one 20-minute session at one diorama, October 23, 2026'
+          },
+          {
+            type: 'text',
+            subtitle: 'Anatomy of a stop',
+            content: 'A stop at a diorama is short, and it has four parts. Each one is a place where design could help.'
+          },
+          {
+            type: 'table',
+            headers: ['Moment', 'What I saw', 'Where design could help'],
+            rows: [
+              [
+                'Catch sight',
+                'Every group looked, and many kept chatting about their day.',
+                'Give them a reason to talk about the scene, not past it.'
+              ],
+              [
+                'Step up',
+                'Children go right up to the glass, at the center of the scene.',
+                'Meet each person at their own height and pace.'
+              ],
+              [
+                'At the case',
+                'Parents explain from what they already know. Few groups read the label.',
+                'Give the parent something worth saying at a glance.'
+              ],
+              [
+                'Move on',
+                'The child sets off, and the parent keeps up.',
+                'Offer a next step, so the stop doesn\'t end at looking.'
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        title: 'The parent is the interpreter',
+        summary: 'How families made sense of the scenes.',
+        sections: [
+          {
+            type: 'text',
+            content: 'Families were making sense of the scenes, but it ran through the adult. Parents keeping up with young children skipped the panel and leaned on what they already knew. Older adults sometimes did the reverse: panel first, then the scene.\n\nThree smaller things stayed with me.'
+          },
+          {
+            type: 'cards',
+            cards: [
+              {
+                title: '"Is it real?" is a way in.',
+                content: 'Visitors may wonder whether the animals are real and how they got there. I heard it from one family, so it\'s a lead, not yet a pattern.'
+              },
+              {
+                title: 'Talk drifts.',
+                content: 'In the diorama hall, conversation wandered to daily life. In the dinosaur hall, it stayed on the exhibit.'
+              },
+              {
+                title: 'Reactions run both ways.',
+                content: 'The same scene drew delight at an animal and disgust at a piece of fruit. Both are engagement.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Finding the open space',
+        summary: 'What parents and children need, and the gap between exhibit formats.',
+        sections: [
+          {
+            type: 'text',
+            subtitle: 'Parents and children share the looking, not the facts',
+            content: 'Parents come for learning. Children want control, touch, and their own pace. What they share is attention: looking at the same thing, together.'
+          },
+          {
+            type: 'figure',
+            svg: needsOverlapSvg,
+            imageAlt: 'Venn diagram of needs on a museum visit. Parents want learning for their child, time to read before explaining, confidence in the content, and to keep the visit moving. Children want to get close to the real thing, control and choice, touch, and their own pace. Both want to look at the same thing, spend time together, and call each other over. Control, touch, and pace are marked as needs a diorama doesn\'t serve today.',
+            caption: 'Drawn from published research on family visits and from my own observation. Which circle a need sits in is partly my judgment.',
+            lists: [
+              {
+                title: 'Parent',
+                items: ['Learning for my child', 'Time to read before I have to explain', 'Feeling sure of the content', 'Keeping the visit moving']
+              },
+              {
+                title: 'Both',
+                items: ['Looking at the same thing', 'Time together', 'Calling each other over']
+              },
+              {
+                title: 'Child',
+                items: ['Getting close to the real thing', 'Control and choice', 'Touching and handling', 'Setting the pace'],
+                underlined: ['Control and choice', 'Touching and handling', 'Setting the pace']
+              }
+            ],
+            phoneNote: 'Underlined: needs a diorama doesn\'t serve today'
+          },
+          {
+            type: 'text',
+            subtitle: 'The gap is a facilitator that isn\'t a person',
+            content: 'Guided tours and staffed touch carts make learning easy on parents, but they only work when staff are there. Dioramas are always there, but they ask the parent to do the work. Between the two is room for a tool that points, asks, and gets out of the way.\n\nThere\'s a hint that this can work. In a study at another museum\'s dioramas, giving the child a flashlight to point with raised the family\'s learning talk (Povis and Crowley, 2015).'
+          },
+          {
+            type: 'figure',
+            svg: effortMapSvg,
+            imageAlt: 'Map of nine exhibit formats by parent effort and learning. Dioramas sit at high effort and middling learning. Guided tours and staffed touch carts sit at low effort and high learning. A dashed area between them marks the open space, a facilitator that isn\'t a person, with a child-held flashlight and shared AR inside it.',
+            caption: 'Nine of the 16 exhibit formats I compared. Positions are my judgment, not measurements.',
+            enlarge: true
+          }
+        ]
+      },
+      {
+        title: 'Three insights',
+        summary: 'One each for the parent, the exhibit designer, and the child.',
+        sections: [
+          {
+            type: 'text',
+            content: 'Each insight takes one person\'s side. The people are personas I built to think with, not visitors I interviewed.'
+          },
+          {
+            type: 'cards',
+            cards: [
+              {
+                label: 'The parent',
+                title: '1. A Time to Move and a Time to Learn',
+                content: 'Parents want to help their child understand a diorama, but an energetic child is often at the next case before the parent can take in the label and pass it on.',
+                footer: { label: 'Evidence', text: 'Early field data' }
+              },
+              {
+                label: 'The exhibit designer',
+                title: '2. Augmentation over Replacement',
+                content: 'Exhibit designers want to tell these stories in more experiential ways, but donor restrictions, cost, and legacy make it hard to change what\'s in the box.',
+                footer: { label: 'Evidence', text: 'Hypothesis to test' }
+              },
+              {
+                label: 'The child',
+                title: '3. Understanding the Dead Zoo',
+                content: 'To a child, a diorama may be more than a picture in a book but less than a live animal. The detail is incredible up close, but nothing moves.',
+                footer: { label: 'Evidence', text: 'Hypothesis to test' }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Nine questions, 32 sketches',
+        summary: 'From insights to ideas.',
+        sections: [
+          {
+            type: 'text',
+            content: 'Each insight opened three design questions. Here\'s one from each:\n\n- How might we change who leads the exploration, or the way they lead it?\n- How might we change how people interact with the diorama?\n- How might we link the specimens to real animals, their behaviors, and their status?\n\nThen I sketched. One Crazy 4s session took on eight of the nine questions, with four ideas for each, and the 32 sketches fell into seven themes.'
+          },
+          {
+            type: 'figure',
+            image: getAssetPath('/projects/dynamic-dioramas/sketch-wall.webp'),
+            imageAlt: 'Twelve hand-drawn idea sketches in a grid: scavenger hunt, field explorer\'s guide, stamp collection, animal punchcard, app with expanded info, audio guide, child eye-level plaque, variable lighting and sound board, touch tables, biome extension, a human in the diorama, and photos showing construction.',
+            caption: 'Twelve of the 32 sketches.',
+            enlarge: true
+          },
+          {
+            type: 'chips',
+            chips: [
+              { label: 'Better labels (5)' },
+              { label: 'Guides and devices (6)', highlight: true },
+              { label: 'Quests and collecting (4)', highlight: true },
+              { label: 'Change the case (6)' },
+              { label: 'Change the approach (4)' },
+              { label: 'Who tells the story (4)' },
+              { label: 'Behind the scenes (3)' }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Hunt for ideas, not animals',
+        summary: 'The concept I\'ll test next.',
+        sections: [
+          {
+            type: 'text',
+            content: 'One idea kept coming back. Instead of looking for a lion, a family hunts for an idea:\n\n- Find a mother protecting her young.\n- Find an example of camouflage.\n- Find a predator hunting its prey.\n\nMore than one diorama can answer each prompt, so the family decides what counts and why. The museum stops being the only interpreter, and the visitor becomes one. Nothing in the case has to change.'
+          },
+          {
+            type: 'figure',
+            images: [
+              {
+                src: getAssetPath('/projects/dynamic-dioramas/sketch-scavenger-hunt.webp'),
+                alt: 'Hand-drawn sketch of a scavenger hunt card with two prompts: mom protects, and finding food.'
+              },
+              {
+                src: getAssetPath('/projects/dynamic-dioramas/sketch-field-explorers-guide.webp'),
+                alt: 'Hand-drawn sketch of an open booklet labeled field explorer\'s guide.'
+              },
+              {
+                src: getAssetPath('/projects/dynamic-dioramas/sketch-stamp-collection.webp'),
+                alt: 'Hand-drawn sketch of a stamp card listing hippo, wolf, and bird, next to a rubber stamp.'
+              }
+            ],
+            caption: 'Early sketches that led to the idea hunt.'
+          },
+          {
+            type: 'text',
+            content: 'I\'ll test it two ways, as an app and as a paper field guide, against one rule: **the tool points, and the diorama does the work.**\n\n*This is a concept, not yet built or tested.*'
+          }
+        ]
+      },
+      {
+        title: 'What I don\'t know yet',
+        summary: 'The limits of the data, and what part 2 will test.',
+        sections: [
+          {
+            type: 'text',
+            content: 'The field data is small. One tally at one diorama shows a pattern worth testing, not a conclusion. A published review of visitor studies found that dioramas do prompt questions (Schwarzer and Sutton, 2009), and I saw few, so I\'m keeping that tension open.\n\nTwo of the three insights are still hypotheses. I also need a baseline from more than one diorama, so I can tell whether a prototype changes anything.'
+          },
+          {
+            type: 'text',
+            subtitle: 'Next: prototype and test',
+            content: 'From January to March 2027, I\'ll build both versions of the idea hunt and test them with families over three rounds. Each round asks the same thing: are their eyes on the diorama, or on the tool?'
+          }
+        ]
+      }
+    ],
+    sections: []
+  },
   {
     id: 'pampered-chef-showcase',
     title: 'Product Showcase (Pampered Chef)',
@@ -449,10 +856,12 @@ export const projects: Project[] = [
   }
 ];
 
+const isVisible = (project: Project): boolean => !project.draft || import.meta.env.DEV;
+
 export const getProjectById = (id: string): Project | undefined => {
-  return projects.find(project => project.id === id);
+  return projects.find(project => project.id === id && isVisible(project));
 };
 
 export const getAllProjects = (): Project[] => {
-  return projects;
+  return projects.filter(isVisible);
 };

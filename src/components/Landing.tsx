@@ -84,7 +84,7 @@ const Landing: React.FC = () => {
     <div className="min-h-screen bg-slate-gray/5 animate-fade-in">
       <nav className="bg-soft-white py-4 sticky top-0 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 flex justify-end items-center">
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-5 sm:gap-8">
             <button
               onClick={() => navigate('/about')}
               className="text-slate-gray hover:text-deep-indigo transition-colors font-medium"
@@ -96,6 +96,12 @@ const Landing: React.FC = () => {
               className="text-slate-gray hover:text-deep-indigo transition-colors font-medium"
             >
               the bookshelf
+            </button>
+            <button
+              onClick={() => navigate('/workbench')}
+              className="text-slate-gray hover:text-deep-indigo transition-colors font-medium"
+            >
+              the workbench
             </button>
           </div>
         </div>
@@ -171,7 +177,7 @@ const Landing: React.FC = () => {
                 <div className={`relative overflow-hidden h-full min-h-[500px] ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
                   <img
                     src={project.heroImage}
-                    alt={project.title}
+                    alt={project.heroImageAlt ?? project.title}
                     className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
