@@ -11,6 +11,33 @@ export interface Book {
 
 export const books: Book[] = [
   {
+    id: 38,
+    title: "The design of everyday things",
+    author: "Don Norman",
+    cover: "covers/the-design-of-everyday-things.webp",
+    summary: "It took far longer than intended to complete this book, but in doing so, I feel I have shored up one of my foundationstones of HCD and done service to my work in EDI. While some of it feels reductive, perhaps that's the nature of foundational work.",
+    completedDate: "December 2026",
+    category: "Design"
+  },
+  {
+    id: 39,
+    title: "The Art of Museum Exhibitions",
+    author: "Leslie Bedford",
+    cover: "covers/the-art-of-museum-exhibitions.webp",
+    summary: "It may have taken me an extra week or two to wrap up this text, but I know I'm not finished with it. Bedford tres together, so many ideas I'm starting to explore, and I can't wait to return to those ideas again and again.",
+    completedDate: "November 2026",
+    category: "Design"
+  },
+  {
+    id: 40,
+    title: "The Ten Faces of Innovation",
+    author: "Tom Kelley",
+    cover: "covers/the-ten-faces-of-innovation.webp",
+    summary: "A well-written collection of anecdotes, I fear Kelly has fallen into the same trap as David Brooks, someone convinced him his essay would make a good book. Thus, an insightful 20 pages have become 260, and I am no wiser (albeit more entertained) for having read countless tales of successful moments for all these companies than I would have been had I only read section headers. How much can we learn from history if we only read about the victors?",
+    completedDate: "October 2026",
+    category: "Business"
+  },
+  {
     id: 15,
     title: "Pnin",
     author: "Vladimir Nabokov",
