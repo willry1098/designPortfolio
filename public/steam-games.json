@@ -1,18 +1,4 @@
 {
-  "games": [
-    {
-      "appid": 553850,
-      "name": "HELLDIVERS™ 2",
-      "playtime_2weeks": 94,
-      "playtime_forever": 2221,
-      "img_icon_url": "5236dcc5d02b1f7aa199eef56253d20be87baef3",
-      "playtime_windows_forever": 2221,
-      "playtime_mac_forever": 0,
-      "playtime_linux_forever": 0,
-      "playtime_deck_forever": 0,
-      "header_image": "https://steamcdn-a.akamaihd.net/steam/apps/553850/header.jpg",
-      "icon_url": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/553850/5236dcc5d02b1f7aa199eef56253d20be87baef3.jpg"
-    }
-  ],
-  "updatedAt": "2026-12-30T05:10:15.630Z"
+  "games": [],
+  "updatedAt": "2026-12-31T05:13:32.404Z"
 }
